@@ -6,7 +6,7 @@ public class ClickAndDrag : MonoBehaviour
     private Vector3 offset;     //why is it being named "offset", does this account for slight diff in click location?
     private float zCoord;
 
-    private bool isDragging;
+    public bool isDragging { get; private set;}
 
 
    private void Update()
@@ -22,7 +22,7 @@ public class ClickAndDrag : MonoBehaviour
 
         if (isDragging && Mouse.current.leftButton.isPressed)
         {    
-             Debug.Log("OnMouseDrag is being fired");
+            // Debug.Log("OnMouseDrag is being fired");
 
             // Move the object wit the cursor while maintaining the grab offset 
             transform.position = GetMouseWorldPos() + offset;
