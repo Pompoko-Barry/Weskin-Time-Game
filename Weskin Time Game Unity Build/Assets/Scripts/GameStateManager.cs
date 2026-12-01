@@ -1,0 +1,123 @@
+using UnityEngine;
+using System;
+using UnityEngine.UI;
+
+public enum GameState
+{
+    Room,
+    Calender,
+    Laptop,
+    Chatsim,
+    Work,
+    Ending_Homeless,
+    Ending_MeOnly,
+    Ending_StopWesker,
+    Ending_SupportWesker,
+}
+
+
+
+public class GameStateManager : MonoBehaviour
+{
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    private void Start()
+    {
+        CurrentState = GameState.Work;
+        ChangeState(GameState.Room);
+    }
+    
+    public GameObject roomCamera;
+    public GameObject workCamera;
+    // Add other cameras later, when they are actually in the scene
+
+    private void DisableAllCameras()
+    {
+        roomCamera.SetActive(false);
+        workCamera.SetActive(false);
+    }
+
+    public GameObject mainCanvas; // Will hold the money value and energy bar value, but for some views those particular elements will be hidden
+
+    public GameObject roomCanvas;
+    public GameObject workCanvas;
+
+    private void DisableAllCanvas()
+    {
+        roomCanvas.SetActive(false);
+        workCanvas.SetActive(false);
+    }
+
+    public static GameStateManager Instance { get; private set; }
+    public GameState CurrentState { get; private set; }
+    public static event Action<GameState> OnGameStateChanged;
+    
+    public void ChangeState(GameState newState)
+    {
+        if (CurrentState == newState) return;
+
+        CurrentState = newState;
+
+        DisableAllCameras();
+        DisableAllCanvas();
+        mainCanvas.SetActive(true);
+
+
+        switch (newState)
+        {
+            case GameState.Room:
+            roomCamera.SetActive(true);
+            roomCanvas.SetActive(true);
+            //Time.timeScale = 1f;
+            break;
+
+            case GameState.Calender:
+           // Time.timeScale = 1f;
+            break;
+
+            case GameState.Laptop:
+            //Time.timeScale = 1f;
+            break;
+
+            case GameState.Chatsim:
+           // Time.timeScale = 1f;
+            break;
+
+            case GameState.Work:
+            workCamera.SetActive(true);
+            workCanvas.SetActive(true);
+           // Time.timeScale = 1f;
+            break;
+
+            case GameState.Ending_Homeless:
+            //Time.timeScale = 1f;
+            mainCanvas.SetActive(false);
+            break;
+
+            case GameState.Ending_MeOnly:
+           // Time.timeScale = 1f;
+           mainCanvas.SetActive(false);
+            break;
+
+            case GameState.Ending_StopWesker:
+           // Time.timeScale = 1f;
+           mainCanvas.SetActive(false);
+            break;
+
+            case GameState.Ending_SupportWesker:
+           // Time.timeScale = 1f;
+           mainCanvas.SetActive(false);
+            break;
+        }
+
+        OnGameStateChanged?.Invoke(newState);
+    }
+
+    public void GoToRoom()
+        {
+            ChangeState(GameState.Room);
+        }
+}

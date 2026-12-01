@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(AudioSource))]
 public class ParticlesAtClick : MonoBehaviour
 {
-    private Camera _mainCamera;
+    //private Camera _mainCamera;
 
     public ParticleSystem clickParticlesPrefab;
 
@@ -19,7 +19,7 @@ public class ParticlesAtClick : MonoBehaviour
 
     private void Awake()
     {
-        _mainCamera = Camera.main;
+       // _mainCamera = Camera.main;
 
         audioSource = GetComponent<AudioSource>();
         audioSource.playOnAwake = false;
@@ -49,7 +49,7 @@ public class ParticlesAtClick : MonoBehaviour
         // Screen position + a distance in front of the camera = a point in the visible world
         Vector3 screenPos = pointer.position.ReadValue();
         screenPos.z = distanceFromCamera;
-        Vector3 worldPos = _mainCamera.ScreenToWorldPoint(screenPos);
+        Vector3 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
 
         // A new copy of the prefab for every click
         ParticleSystem burst = Instantiate(clickParticlesPrefab, worldPos, Quaternion.identity);
