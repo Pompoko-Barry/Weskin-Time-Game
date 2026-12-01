@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SortableItem
   itemColor: 0
-  speed: 2
+  speed: 4
   endX: 10
   binLayer:
     serializedVersion: 2
