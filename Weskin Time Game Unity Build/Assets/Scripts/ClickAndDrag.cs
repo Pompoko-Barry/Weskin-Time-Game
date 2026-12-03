@@ -8,6 +8,7 @@ public class ClickAndDrag : MonoBehaviour
 
     public bool isDragging { get; private set;}
 
+    public AudioClip pickupSound;
 
    private void Update()
    {
@@ -17,6 +18,8 @@ public class ClickAndDrag : MonoBehaviour
                  {
                   isDragging = true;
                   offset = transform.position - GetMouseWorldPos();
+
+                  UIAudio.Instance.Play(pickupSound);
                  }
             }
 

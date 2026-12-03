@@ -124,6 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8119b446d098e4d7797135a98d52c849, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickAndDrag
+  pickupSound: {fileID: 8300000, guid: 8fd2af1279e8b4cf4be14866b9db9e9c, type: 3}
 --- !u!58 &5639148574759306105
 CircleCollider2D:
   m_ObjectHideFlags: 0

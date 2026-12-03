@@ -124,6 +124,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8119b446d098e4d7797135a98d52c849, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClickAndDrag
+  pickupSound: {fileID: 8300000, guid: 2178cd12e13254506b024ec7b4678a74, type: 3}
 --- !u!60 &3987521235719675995
 PolygonCollider2D:
   m_ObjectHideFlags: 0
