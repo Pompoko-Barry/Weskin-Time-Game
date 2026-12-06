@@ -50,6 +50,7 @@ public class GameStateManager : MonoBehaviour
 
     public GameObject roomCanvas;
     public GameObject workCanvas;
+    public GameObject chatCanvas;
 
     private void DisableAllCanvas()
     {
@@ -85,6 +86,7 @@ public class GameStateManager : MonoBehaviour
             case GameState.Room:
             roomCamera.SetActive(true);
             roomCanvas.SetActive(true);
+
             //Time.timeScale = 1f;
             break;
 
@@ -97,6 +99,7 @@ public class GameStateManager : MonoBehaviour
             break;
 
             case GameState.Chatsim:
+            chatCanvas.SetActive(true);
            // Time.timeScale = 1f;
             break;
 
@@ -133,5 +136,13 @@ public class GameStateManager : MonoBehaviour
     public void GoToRoom()
         {
             ChangeState(GameState.Room);
+        }
+
+    public void SetStateFromTwine(string stateName)
+        {
+            if (Enum.TryParse(stateName, true, out GameState state))
+             ChangeState(state);
+            else
+            Debug.LogWarning("Twine asked for unknown state: " + stateName);
         }
 }

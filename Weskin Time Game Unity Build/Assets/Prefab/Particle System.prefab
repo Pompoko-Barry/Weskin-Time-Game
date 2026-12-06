@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6121104577605880067}
   - component: {fileID: 6695883860742917534}
   - component: {fileID: 6965100858367356948}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Particle System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4864,7 +4864,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 101
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -4908,7 +4908,7 @@ GameObject:
   - component: {fileID: 1564199386312537151}
   - component: {fileID: 3759095677826258942}
   - component: {fileID: 413084926090159369}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Particle System (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9802,7 +9802,7 @@ GameObject:
   - component: {fileID: 6139040796230787073}
   - component: {fileID: 4911996435985798063}
   - component: {fileID: 1699777112482553628}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Particle System (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14652,7 +14652,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 101
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -14696,7 +14696,7 @@ GameObject:
   - component: {fileID: 7539452174942435262}
   - component: {fileID: 2606517293700922101}
   - component: {fileID: 5453845089442114938}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Particle System (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19546,7 +19546,7 @@ ParticleSystemRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 10
+  m_SortingOrder: 101
   m_MaskInteraction: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
