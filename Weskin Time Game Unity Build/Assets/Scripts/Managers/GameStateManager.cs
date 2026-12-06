@@ -138,6 +138,11 @@ public class GameStateManager : MonoBehaviour
             ChangeState(GameState.Room);
         }
 
+    public void GoToLaptop()
+    {
+    ChangeState(GameState.Laptop);
+    }
+
     public void SetStateFromTwine(string stateName)
         {
             if (Enum.TryParse(stateName, true, out GameState state))
