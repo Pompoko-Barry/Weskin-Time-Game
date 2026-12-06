@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public enum GameState
 {
+    Intro,
     Room,
     Calender,
     Laptop,
@@ -27,9 +28,10 @@ public class GameStateManager : MonoBehaviour
     private void Start()
     {
         CurrentState = GameState.Work;
-        ChangeState(GameState.Room);
+        ChangeState(GameState.Intro);
     }
     
+
     public GameObject roomCamera;
     public GameObject workCamera;
     // Add other cameras later, when they are actually in the scene
@@ -40,6 +42,10 @@ public class GameStateManager : MonoBehaviour
         workCamera.SetActive(false);
     }
 
+
+    public GameObject introCanvas; //Intro is a black panel with text, no cam needeed
+
+
     public GameObject mainCanvas; // Will hold the money value and energy bar value, but for some views those particular elements will be hidden
 
     public GameObject roomCanvas;
@@ -47,6 +53,8 @@ public class GameStateManager : MonoBehaviour
 
     private void DisableAllCanvas()
     {
+        introCanvas.SetActive(false);
+
         roomCanvas.SetActive(false);
         workCanvas.SetActive(false);
     }
@@ -68,6 +76,12 @@ public class GameStateManager : MonoBehaviour
 
         switch (newState)
         {
+            case GameState.Intro:
+            roomCamera.SetActive(true); // Still needs a camera active, or Unity will have an error
+            mainCanvas.SetActive(false);
+            introCanvas.SetActive(true);
+            break;
+
             case GameState.Room:
             roomCamera.SetActive(true);
             roomCanvas.SetActive(true);
