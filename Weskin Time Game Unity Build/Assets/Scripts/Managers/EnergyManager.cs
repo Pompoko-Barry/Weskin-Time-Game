@@ -15,7 +15,7 @@ public class EnergyManager : MonoBehaviour
     public float maxEnergy = 100f;
 
     [Tooltip("Energy lost per second while in the Work state.")]
-    public float drainPerSecondAtWork = 4f;
+    public float drainPerSecondAtWork = 1f;
 
     [Header("UI")]
     [Tooltip("A UI Image with Image Type = Filled (Horizontal). Its fill shows the energy left.")]
@@ -69,8 +69,11 @@ public class EnergyManager : MonoBehaviour
 
     private void Update()
     {
+        // Drain only while actually working (not while the pay panel is showing).
         var gsm = GameStateManager.Instance;
-        if (gsm != null && gsm.CurrentState == GameState.Work)
+        var work = WorkingManager.Instance;
+        if (gsm != null && gsm.CurrentState == GameState.Work &&
+            work != null && work.IsShiftRunning)
             Spend(drainPerSecondAtWork * Time.deltaTime);
     }
 

@@ -1,9 +1,17 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// A clickable object in the room. Either switches to Target State (door → Work, laptop → Laptop)
+/// or, with Ends Day ticked, ends the day (bed): next day starts, energy refills, chat resets.
+/// </summary>
 public class DoorClick : MonoBehaviour
 {
     public GameState targetState = GameState.Work;   // set per object in the Inspector
+
+    [Tooltip("Tick this on the bed: clicking ends the day instead of changing state.")]
+    public bool endsDay = false;
+
     public AudioClip doorSound;
     public AudioSource audioSource;
 
@@ -37,7 +45,10 @@ public class DoorClick : MonoBehaviour
                 if (audioSource != null && doorSound != null)
                     audioSource.PlayOneShot(doorSound);
 
-                GameStateManager.Instance.ChangeState(targetState);
+                if (endsDay)
+                    DayManager.Instance.EndDay();
+                else
+                    GameStateManager.Instance.ChangeState(targetState);
             }
         }
     }
