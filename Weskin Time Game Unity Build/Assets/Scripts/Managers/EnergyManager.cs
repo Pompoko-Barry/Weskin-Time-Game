@@ -49,6 +49,7 @@ public class EnergyManager : MonoBehaviour
         {
             fadeOverlay.alpha = 0f;
             fadeOverlay.blocksRaycasts = false;
+            fadeOverlay.gameObject.SetActive(false);
         }
     }
 
@@ -108,6 +109,8 @@ public class EnergyManager : MonoBehaviour
 
         if (fadeOverlay != null)
         {
+            fadeOverlay.alpha = 0f;
+            ScreenFader.ShowOverlay(fadeOverlay, true);
             fadeOverlay.blocksRaycasts = true; // no more button clicks while fainting
 
             // Flicker: dim, recover a bit, dim again... then black.
@@ -132,6 +135,7 @@ public class EnergyManager : MonoBehaviour
         {
             yield return Fade(0f);
             fadeOverlay.blocksRaycasts = false;
+            ScreenFader.ShowOverlay(fadeOverlay, false);
         }
 
         IsFainting = false;

@@ -36,6 +36,9 @@ public class DoorClick : MonoBehaviour
         // Only clickable while in the room
         if (GameStateManager.Instance.CurrentState != GameState.Room) return;
 
+        // No clicking room objects while the screen is fading
+        if (ScreenFader.Instance != null && ScreenFader.Instance.IsFading) return;
+
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Vector2 mouseWorld = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
@@ -46,7 +49,14 @@ public class DoorClick : MonoBehaviour
                     audioSource.PlayOneShot(doorSound);
 
                 if (endsDay)
-                    DayManager.Instance.EndDay();
+                {
+                    Debug.Log("Fading: " + ScreenFader.Instance.overlay.name, ScreenFader.Instance.overlay);
+                    // Fade to black, start the next day while black, fade back in.
+                    if (ScreenFader.Instance != null)
+                        ScreenFader.Instance.FadeAndRun(() => DayManager.Instance.EndDay());
+                    else
+                        DayManager.Instance.EndDay();
+                }
                 else
                     GameStateManager.Instance.ChangeState(targetState);
             }

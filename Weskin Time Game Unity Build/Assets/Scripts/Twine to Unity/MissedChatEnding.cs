@@ -42,6 +42,10 @@ public class MissedChatEnding : MonoBehaviour
         if (chatView.TodaysChatStarted)
             return;
 
+        // An unpaid bill takes priority: BillManager plays the Homeless ending instead.
+        if (BillManager.Instance != null && BillManager.Instance.HasOverdueBill(endedDay))
+            return;
+
         Debug.Log($"MissedChatEnding: day {day} chat was never opened, starting {ending}.");
         GameStateManager.Instance.ChangeState(ending);
     }
