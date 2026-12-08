@@ -1,0 +1,334 @@
+:: StoryTitle
+Weskin Time Chat
+
+
+:: StoryData
+{
+  "ifid": "4097EE14-3C81-4D68-B4F5-564FE4F6408B",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Day 1",
+  "tag-colors": {
+    "Startup": "orange",
+    "day1": "red",
+    "nameinput": "blue",
+    "startup": "yellow",
+    "day2": "red",
+    "day3": "red"
+  },
+  "zoom": 1
+}
+
+
+:: \ D1 Are you drunk {"position":"775,625","size":"100,100"}
+(set: $trust to it -1)
+($say: $player, "Dude, what? Are you drunk?? ")
+
+(after: 1s)[($say: $wesker, "No, I try not to drink")]
+(after: 3s)[($say: $wesker, "Your response has disappointed me.")]
+(after: 6s)[($say: $wesker, "I'm done chatting for the day.")]
+(after: 9s)[($say: $wesker, "I will log off now.")]
+
+(after: 10s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+
+
+
+:: \ D1 See the truth {"position":"1125,625","size":"100,100"}
+(set: $trust to it +1)
+($say: $player, "I'd give the project a reason to see the truth")
+(after: 1s)[($say: $wesker, "I like that answer.")]
+(after: 3s)[($say: $wesker, "I will try that.")]
+(after: 6s)[($say: $wesker, "Thank you ")]
+(after: 10s)[($say: $wesker, "I'm going to try that, right now.")]
+
+
+(after: 12s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+
+
+:: Chat with Albert {"position":"950,400","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+(after: 1s)[($say: $wesker, "Ah, (print: $name). You finally logged on.")]
+(after: 3s)[($say: $wesker, "There's something I've been meaning to ask you.")]
+(after: 6s)[($say: $wesker, "Say there's a little project who you created in collaboration with another.")]
+(after: 9s)[($say: $wesker, "And that little project is starting to complain about your's collaborator's abscence.")]
+(after: 12s)[($say: $wesker, "But that collaborator of yours is a terrible terrible person that doesn't want to be part of the project's existence anymore.")]
+(after: 15s)[($say: $wesker, "How would you deal with this situation?")]
+
+(after: 16s)[
+[[I'd end the project there->D1 End project]]
+[[I'd give the project a reason to see the truth -> D1 See the truth]]
+[[Dude, what? Are you drunk?? -> D1 Are you drunk]]
+
+]
+
+
+:: D1 End project {"position":"950,625","size":"100,100"}
+($say: $player, "I'd end the project there")
+(after: 3s)[($say: $wesker, "Hmm...")]
+(after: 7s)[($say: $wesker, "That is what I'd usually do too, but in this case, I think that I cannot...")]
+(after: 10s)[($say: $wesker, "Or I shouldn't.")]
+(after: 12s)[($say: $wesker, "I'll think about it more on my own.")]
+(after: 15s)[($say: $wesker, "Goodbye (print: $name)")]
+
+(after: 17s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+
+
+
+
+
+:: D1 Name [nameinput] {"position":"950,275","size":"100,100"}
+[[Log into the chat room ->Chat with Albert]]
+
+
+:: D2 Alright {"position":"1375,425","size":"100,100"}
+($say: $player, "It's been alright.")
+(after: 2s)[($say: $wesker, "I see.")]
+(after: 5s)[($say: $wesker, "Your day has not been pleasant, as well.")]
+(after: 8s)[($say: $wesker, "That is my understanding of your response.")]
+(after: 11s)[($say: $wesker, "I do not feel fit to converse with someone who will continue to drag me down.")]
+(after: 14s)[($say: $wesker, "Perhaps on another day, (print: $name), we may chat.")]
+(after: 16s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+
+
+:: D2 Happen {"position":"1550,625","size":"100,100"}
+(set: $trust to it +2)
+(set: $child to "known")
+($say: $player, "Albert, did something happen?")
+(after: 3s)[($say: $wesker, "While I was in the lab today...")]
+(after: 6s)[($say: $wesker, "Redoing the faulty work of a partner of mine -- ")]
+(after: 10s)[($say: $wesker, "My son got into a fight at school, and since I failed to pickup my phone, my horrible and stupid ex picked him up instead. ")]
+(after: 13s)[($say: $wesker, "He's a bad influence on my son.")]
+(after: 16s)[($say: $wesker, "I should've done better.")]
+
+(after: 18s)[
+[[Hey, you had work to do. It wasn't your fault. ->D2 Not your fault]]
+[[Yeah, you suck. ->D2 Yeah, you suck]]]
+
+
+
+
+
+
+:: D2 Not your fault {"position":"1525,800","size":"100,100"}
+(set: $trust to it +1)
+($say: $player, "Hey, you had work to do. It wasn't your fault.")
+
+(after: 3s)[($say: $wesker, "Thank you (print: $name).")]
+(after: 5s)[($say: $wesker, "I am feeling marginally better now.")]
+(after: 8s)[($say: $wesker, "You are not bad to talk to.")]
+(after: 11s)[($say: $wesker, "I think it's time I log off for the day though.")]
+(after: 14s)[($say: $wesker, "Thank you for spending some of your time with me.")]
+(after: 15s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+
+
+
+:: D2 Talk to me {"position":"1550,425","size":"100,100"}
+(set: $trust to it +1)
+($say: $player, "What's wrong? You can talk to me about it.")
+(after: 3s)[($say: $wesker, "Good.")]
+(after: 5s)[($say: $wesker, "Not my day, but your response.")]
+(after: 9s)[($say: $wesker, "You see, my collaborators are so aggravatingly dull. Not only do they fail to follow simple instructions, but their feeble minds are too weak for any real conversation between us.")]
+(after: 11s)[($say: $wesker, "It's lonely at the top.")]
+(after: 14s)[($say: $wesker, "Too many people in this world that make no difference, have no merit, bring nothing to the table.")]
+(after: 18s)[($say: $wesker, "They just waste resources and get in my way.")]
+(after: 21s)[($say: $wesker, "It's exhausting.")]
+
+
+[[Albert, did something happen?->D2 Happen]]
+[[What is wrong with you->D2 You suck]]
+
+
+
+
+
+:: D2 Yeah, you suck {"position":"1675,800","size":"100,100"}
+($say: $player, "Yeah, you suck. ")
+(set: $trust to it -1)
+(after: 3s)[($say: $wesker, "With me?")]
+(after: 5s)[($say: $wesker, "Nothing.")]
+(after: 8s)[($say: $wesker, "Even something like that, should be obvious to you.")]
+(after: 10s)[($say: $wesker, "Poor (print: $name)...")]
+(after: 13s)[($say: $wesker, "Here I was, thinking you and I could see things the same way.")]
+(after: 17s)[($say: $wesker, "Instead, I find out that you are as feeble minded as the rest.")]
+(after: 19s)[($say: $wesker, "I have nothing else to say to you right now.")]
+
+(after: 20s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+:: D2 You suck {"position":"1700,625","size":"100,100"}
+($say: $player, "What is wrong with you")
+(set: $trust to it -1)
+(after: 3s)[($say: $wesker, "With me?")]
+(after: 5s)[($say: $wesker, "Nothing.")]
+(after: 8s)[($say: $wesker, "Even something like that, should be obvious to you.")]
+(after: 10s)[($say: $wesker, "Poor (print: $name)...")]
+(after: 13s)[($say: $wesker, "Here I was, thinking you and I could see things the same way.")]
+(after: 17s)[($say: $wesker, "Instead, I find out that you are as feeble minded as the rest.")]
+(after: 19s)[($say: $wesker, "I have nothing else to say to you right now.")]
+
+(after: 20s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+
+:: D3 I didn't expect you to want a pet. {"position":"2075,750","size":"100,100"}
+($say: $player, "I didn't expect you to want a pet.")
+(after: 2s)[($say: $wesker, "Well, people can change.")]
+(after: 5s)[($say: $wesker, "And you do not know me very well.")]
+(after: 8s)[($say: $wesker, "Anything can happen")]
+
+(after: 11s)[
+[[What kind of pet were you thinking of?->D3 What kind of pet were you thinking of?]]
+[[I feel like you'd neglect your pet.->D3 I feel like you'd neglect your pet.]]]
+
+
+:: D3 I feel like you'd neglect your pet. {"position":"2075,1000","size":"100,100"}
+($say: $player, "I feel like you'd neglect your pet.")
+(after: 2s)[($say: $wesker, "Untrue.")]
+(after: 5s)[($say: $wesker, "I am detail oriented and intelligent.")]
+(after: 8s)[($say: $wesker, "Very intelligent.")]
+
+(after: 11s)[
+[[Okay, I believe you.->D3 Okay, I believe you.]]]
+
+
+:: D3 I hate them. Waste of time and money. {"position":"2125,500","size":"100,100"}
+($say: $player, "I hate them. Waste of time and money.")
+(after: 2s)[($say: $wesker, "I see.")]
+(after: 5s)[($say: $wesker, "Hate is quite the sentiment.")]
+(after: 8s)[($say: $wesker, "You must really dislike these 'pets'")]
+(after: 10s)[($say: $wesker, "I've been thinking of getting one myself.")]
+(after: 14s)[($say: $wesker, "A pet might fill the void I feel within myself.")]
+(after: 17s)[($say: $wesker, "I went to the shelter today, after work.")]
+(after: 20s)[($say: $wesker, "I perused a bit.")]
+(after: 23s)[($say: $wesker, "All I saw were animals, though, sadly.")]
+(after: 26s)[($say: $wesker, "I don't want a dull beast -- I want a life-long partner.")]
+(after: 29s)[($say: $wesker, "Perhaps some other time, I will visit again.")]
+
+
+(after: 31s)[
+[[That sounds like a good plan.->D3 That sounds like a good plan..]]
+[[I didn't expect you to want a pet. ->D3 I didn't expect you to want a pet.]]]
+
+
+:: D3 I like them, but I cannot have one now.\  {"position":"1925,500","size":"100,100"}
+($say: $player, "I like them, but I cannot have one now.")
+(after: 2s)[($say: $wesker, "I see.")]
+(after: 4s)[($say: $wesker, "That sounds like you.")]
+(after: 8s)[($say: $wesker, "Or with what little info I have -- it seems to line up.")]
+(after: 11s)[($say: $wesker, "I've been thinking of getting one myself.")]
+(after: 14s)[($say: $wesker, "A pet might fill the void I feel within myself.")]
+(after: 17s)[($say: $wesker, "I went to the shelter today, after work.")]
+(after: 20s)[($say: $wesker, "I perused a bit.")]
+(after: 23s)[($say: $wesker, "All I saw were animals, though, sadly.")]
+(after: 26s)[($say: $wesker, "I don't want a dull beast -- I want a life-long partner.")]
+(after: 29s)[($say: $wesker, "Perhaps some other time, I will visit again.")]
+
+(after: 18s)[
+[[That sounds like a good plan.->D3 That sounds like a good plan..]]
+[[I didn't expect you to want a pet. ->D3 I didn't expect you to want a pet.]]]
+
+
+:: D3 Okay, I believe you. {"position":"2025,1175","size":"100,100"}
+($say: $player, "Okay, I believe you.")
+(after: 2s)[($say: $wesker, "As you should.")]
+(after: 5s)[($say: $wesker, "I have not given you any reason to doubt me.")]
+(after: 8s)[($say: $wesker, "I must leave now, (print: $name).")]
+(after: 11s)[($say: $wesker, "There are things I must attend to.")]
+(after: 13s)[($say: $wesker, "We will chat again.")]
+
+(after: 16s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+:: D3 That sounds like a good plan.. {"position":"1950,750","size":"100,100"}
+($say: $player, "That sounds like a good plan..")
+(after: 2s)[($say: $wesker, "..")]
+(after: 4s)[($say: $wesker, "That was a joke.")]
+(after: 7s)[($say: $wesker, "If you couldn't tell.")]
+(after: 11s)[($say: $wesker, "I was making fun of you for your use of double periods")]
+(after: 14s)[($say: $wesker, "Since that is not correct, to use double periods.")]
+
+(after: 17s)[
+[[What kind of pet were you thinking of?->D3 What kind of pet were you thinking of?]]
+[[I feel like you'd neglect your pet.->D3 I feel like you'd neglect your pet.]]]
+
+
+:: D3 What kind of pet were you thinking of? {"position":"1950,1000","size":"100,100"}
+($say: $player, "What kind of pet were you thinking of?")
+(after: 2s)[($say: $wesker, "A proud and strong canine.")]
+(after: 5s)[($say: $wesker, "One that can defeat all of its rivals")]
+(after: 8s)[($say: $wesker, "Beautiful and strong.")]
+(after: 10s)[($say: $wesker, "Like me.")]
+(after: 13s)[($say: $wesker, "That is why I will wait for a better prospect to enter the shelter.")]
+(after: 16s)[($say: $wesker, "Instead of just taking anything home.")]
+
+(after: 19s)[
+[[Okay, I believe you.->D3 Okay, I believe you.]]]
+
+
+
+
+:: Day 1 [day1] {"position":"800,275","size":"100,100"}
+Connecting...
+(after: 2s)[(goto: "D1 Name")]
+
+
+:: Day2 [day2] {"position":"1425,275","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+(after: 2s)[($say: $wesker, "Greetings (print: $name).")]
+(after: 5s)[($say: $wesker, "My day has not been well.")]
+(after: 8s)[($say: $wesker, "I assume yours has been better?")]
+
+
+[[It's been alright.->D2 Alright]]
+[[What's wrong? You can talk to me about it.->D2 Talk to me]]
+
+
+:: Day3 [day3] {"position":"2000,275","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+(set: $pet to "known")
+
+(after: 2s)[($say: $wesker, "(print: $name).")]
+(after: 4s)[($say: $wesker, "You're here.")]
+(after: 7s)+(if: $trust >= 1)[($say: $wesker, "I've been expecting you.")]
+(after: 8s)[($say: $wesker, "Several days now")]
+(after: 11s)[($say: $wesker, "Since you and I have first met.")]
+(after: 14s)[($say: $wesker, "The internet is such a strange place.")]
+(after: 17s)[($say: $wesker, "It it weren't for it, we would have never met.")]
+(after: 20s)[($say: $wesker, "Say (print: $name), how do you feel about pets?")]
+
+(after: 18s)[
+[[I hate them. Waste of time and money.->D3 I hate them. Waste of time and money.]]
+[[I like them, but I cannot have one now. ->D3 I like them, but I cannot have one now. ]]]
+
+
+:: Startup [startup] {"position":"525,275","size":"100,100"}
+(set: $wesker to (dm:
+"name", "Albert Wesker",
+"color", "#997a00",
+"avatar", "wesker",
+"side", "left"
+))
+
+(set: $player to (dm: "name", "You", "color", "#3a7bd5", "avatar", "player", "side", "right"))
+
+(set: $name to "")
+
+(set: $systemnotif to (css: "display: block; width: 100%; text-align: center; background: #222; color: white; padding: 0.4em 0; margin: 0.8em 0;"))
+
+(set: $say to (macro: dm-type _who, str-type _text, [
+(set: _w to (dm: "side", "left", "avatar", "") + _who)
+(set: _img to (cond: _w's avatar is "", "", '<img class="avatar" src="images/' + _w's avatar + '.png">'))
+(output:)[(print: '<div class="msg ' + _w's side + '">' + _img + '<div class="msg-body"><div class="msg-name" style="color: ' + _w's color + '">' + _w's name + '</div><div class="bubble">' + _text + '</div></div></div>')]
+]))
+
+

@@ -107,7 +107,7 @@ namespace SimpleTwineDialogue
             var matches = passageRegex.Matches(text);
             foreach (Match match in matches)
             {
-                var title = match.Groups["title"].Value.Trim();
+                var title = match.Groups["title"].Value.Replace("\\", "").Trim();
                 
                 // Skip special Twine passages that contain metadata, not story content
                 if (title == "StoryTitle" || title == "StoryData")
