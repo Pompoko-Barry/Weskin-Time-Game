@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,8 +12,9 @@ namespace SimpleTwineDialogue
     /// Plays one Wesker chat per day.
     ///
     /// - Each day's chat starts at the passage tagged "day1", "day2", ... in Twine.
-    /// - Optional extra tag like "trust3" = only use this passage if $trust is at least 3.
-    ///   If several passages share a day tag, the one with the highest requirement that is met wins.
+    /// - Optional requirement tags: any name + number, e.g. "trust3" ($trust >= 3) or "pet1" ($pet >= 1).
+    ///   Several can be combined ("trust3 pet1" = both needed).
+    ///   If several passages share a day tag, the most specific one whose requirements are met wins.
     /// - The chat starts the first time the player opens the Chatsim state that day.
     ///   Leaving Chatsim pauses it; coming back the same day resumes it.
     /// - When the day ends (bed or fainting), the chat is over: whatever was reached is final.
@@ -30,9 +32,6 @@ namespace SimpleTwineDialogue
 
         [Tooltip("Day tags look like this plus the day number: day1, day2, ...")]
         public string dayTagPrefix = "day";
-
-        [Tooltip("Number used by requirement tags, e.g. tag 'trust3' = needs $trust >= 3.")]
-        public string requirementVariable = "trust";
 
         [Tooltip("Passages with this Twine tag show Unity's name screen instead of their contents.")]
         public string nameInputTag = "nameinput";
@@ -85,6 +84,9 @@ namespace SimpleTwineDialogue
 
         /// <summary>True once today's chat has finished, been cut off, or there is none.</summary>
         public bool IsTodaysChatOver => todaysChatOver;
+
+        /// <summary>True if the player opened today's chat at least once.</summary>
+        public bool TodaysChatStarted => todaysChatStarted;
 
         // ───────────────────────── setup ─────────────────────────
 
@@ -175,18 +177,23 @@ namespace SimpleTwineDialogue
             }
         }
 
+        // A requirement tag: letters then a number, e.g. "trust3", "pet1", "trust-2"
+        static readonly Regex RequirementTagRegex = new Regex(@"^(?<var>[a-z_]+)(?<n>-?\d+)$");
+
         /// <summary>
-        /// Finds the passage tagged day{N}. If several share the tag, picks the one with the
-        /// highest requirement (e.g. tag "trust3") that the player meets. A passage with no
-        /// requirement tag is the fallback.
+        /// Finds the passage tagged day{N}. Any other tag like "trust3" or "pet1" is a requirement
+        /// ($trust >= 3, $pet >= 1). Among the passages whose requirements are all met, the most
+        /// specific wins: more requirement tags first, then higher numbers. A passage with no
+        /// requirement tags is the fallback.
         /// </summary>
         string PickPassageForDay(int day)
         {
             string dayTag = (dayTagPrefix + day).ToLowerInvariant();
-            string reqPrefix = requirementVariable.ToLowerInvariant();
+            string dayPrefix = dayTagPrefix.ToLowerInvariant();
 
             string best = null;
-            int bestRequirement = int.MinValue;
+            int bestCount = -1;
+            int bestTotal = int.MinValue;
 
             foreach (var passage in passages.Values)
             {
@@ -194,21 +201,38 @@ namespace SimpleTwineDialogue
                 if (!tags.Contains(dayTag))
                     continue;
 
-                int requirement = int.MinValue; // no requirement = always allowed
+                bool allMet = true;
+                int count = 0;
+                int total = 0;
+
                 foreach (var tag in tags)
                 {
-                    if (tag.StartsWith(reqPrefix) &&
-                        int.TryParse(tag.Substring(reqPrefix.Length), out int needed))
-                        requirement = needed;
+                    if (tag.StartsWith(dayPrefix))
+                        continue; // day tags (day4, Day6) are not requirements
+
+                    var m = RequirementTagRegex.Match(tag);
+                    if (!m.Success)
+                        continue; // ordinary tag, e.g. "startup"
+
+                    int needed = int.Parse(m.Groups["n"].Value);
+                    count++;
+                    total += needed;
+
+                    if (GetNumber(m.Groups["var"].Value) < needed)
+                    {
+                        allMet = false;
+                        break;
+                    }
                 }
 
-                if (requirement != int.MinValue && GetNumber(requirementVariable) < requirement)
-                    continue; // player doesn't meet this one
+                if (!allMet)
+                    continue; // player doesn't qualify for this version
 
-                if (best == null || requirement > bestRequirement)
+                if (best == null || count > bestCount || (count == bestCount && total > bestTotal))
                 {
                     best = passage.Title;
-                    bestRequirement = requirement;
+                    bestCount = count;
+                    bestTotal = total;
                 }
             }
 

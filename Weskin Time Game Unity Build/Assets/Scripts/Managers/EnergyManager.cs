@@ -15,7 +15,7 @@ public class EnergyManager : MonoBehaviour
     public float maxEnergy = 100f;
 
     [Tooltip("Energy lost per second while in the Work state.")]
-    public float drainPerSecondAtWork = 3f;
+    public float drainPerSecondAtWork = 4f;
 
     [Header("UI")]
     [Tooltip("A UI Image with Image Type = Filled (Horizontal). Its fill shows the energy left.")]

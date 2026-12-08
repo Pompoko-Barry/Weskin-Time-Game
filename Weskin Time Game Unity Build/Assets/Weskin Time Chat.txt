@@ -14,7 +14,16 @@ Weskin Time Chat
     "nameinput": "blue",
     "startup": "yellow",
     "day2": "red",
-    "day3": "red"
+    "day3": "red",
+    "trust1": "blue",
+    "day4": "red",
+    "pet1": "red",
+    "day5": "red",
+    "Day6": "red",
+    "day6": "red",
+    "day7": "red",
+    "trust5": "purple",
+    "day8": "red"
   },
   "zoom": 1
 }
@@ -100,7 +109,7 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 
 :: D2 Happen {"position":"1550,625","size":"100,100"}
 (set: $trust to it +2)
-(set: $child to "known")
+(set: $child to it+1)
 ($say: $player, "Albert, did something happen?")
 (after: 3s)[($say: $wesker, "While I was in the lab today...")]
 (after: 6s)[($say: $wesker, "Redoing the faulty work of a partner of mine -- ")]
@@ -277,6 +286,520 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 
 
 
+:: D4 Are you prepared to take care of a cat? {"position":"2725,1000","size":"100,100"}
+($say: $player, "Are you prepared to take care of a cat?")
+(after: 2s)[($say: $wesker, "I am working on it now.")]
+(after: 4s)[($say: $wesker, "Doing what I can to teach myself")]
+(after: 7s)[($say: $wesker, "My son seems interested too.")]
+
+[[Your son? ->D4 Your son?]]
+
+
+
+:: D4 Eh...It's just a cat, you know? {"position":"2550,675","size":"100,100"}
+(set: $trust to it-1)
+($say: $player, "Eh...It's just a cat, you know?")
+(after: 2s)[($say: $wesker, "I'm surprised you'd say that.")]
+(after: 4s)[($say: $wesker, "Disappointed, even.")]
+(after: 7s)[($say: $wesker, "I've decided to name her Golden Ratio.")]
+(after: 10s)[($say: $wesker, "Because she is beautiful.")]
+(after: 14s)[($say: $wesker, "Golden Ratio just purred. She must approve of the name.")]
+(after: 17s)[($say: $wesker, "Golden Ratio seems very thankful.")]
+(after: 20s)[($say: $wesker, "And she shows no fear of me.")]
+(after: 23s)[($say: $wesker, "Yet she is still respectful of me.")]
+(after: 25s)[($say: $wesker, "Smart girl.")]
+(after: 28s)[
+[[Are you prepared to take care of a cat? ->D4 Are you prepared to take care of a cat?]]
+[[You should sell her for money.->D4 You should sell her for money.]]]
+
+
+:: D4 Golden Ratio sounds awesome. {"position":"3050,975","size":"100,100"}
+($say: $player, "Golden Ratio sounds awesome.
+")
+(set: $trust to it +1)
+(after: 2s)[($say: $wesker, "She is.")]
+(after: 4s)[($say: $wesker, "She is very awesome.")]
+(after: 7s)[($say: $wesker, "More than that.")]
+(after: 11s)[($say: $wesker, "Her value exceeds what can be expressed with words.")]
+(after: 13s)[($say: $wesker, "It seems that our clinic appointment is soon.")]
+(after: 16s)[($say: $wesker, "I will be logging off now.")]
+(after: 20s)[($say: $wesker, "Jake has chosen a tote bag that Golden Ratio appears content to be carried in.")]
+(after: 23s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+:: D4 Good for you, Albert. {"position":"2900,725","size":"100,100"}
+($say: $player, "Good for you, Albert.")
+(after: 2s)[($say: $wesker, "Yes")]
+(after: 4s)[($say: $wesker, "I feel quite content.")]
+(after: 8s)[($say: $wesker, "She's carved out her spot in my heart so quickly.")]
+(after: 11s)[($say: $wesker, "I am watching Jake and Golden Ratio playing in the backyard.")]
+(after: 14s)[($say: $wesker, "It seems that he wants to take her out in a bag.")]
+(after: 18s)[($say: $wesker, "He has been practicing with different bags.")]
+(after: 21s)[($say: $wesker, "She is very calm and patient with him.")]
+(after: 24s)[($say: $wesker, "Golden Ratio is a superior being.")]
+(after: 28s)[($say: $wesker, "The more I watch her, the more I realize how many others in this world take and take and take -- ")]
+(after: 30s)[($say: $wesker, "But never give.")]
+(after: 33s)[($say: $wesker, "Only a select few of us really matter.")]
+(after: 37s)[($say: $wesker, "Its quite aggravating.")]
+(after: 40s)[($say: $wesker, "Worse, when they don't even realize how useless they are.")]
+
+(after: 42s)[
+[[So many people suck. ->D4 So many people suck.]]
+[[Golden Ratio sounds awesome. ->D4 Golden Ratio sounds awesome.]]]
+
+
+:: D4 His name is chris? {"position":"2725,1300","size":"100,100"}
+($say: $player, "His name is chris?")
+(set: $trust to it+2)
+(after: 2s)[($say: $wesker, "Yes.")]
+(after: 4s)[($say: $wesker, "Do not capitalize the 'c' in chris.")]
+(after: 7s)[($say: $wesker, "He does not deserve it.")]
+(after: 10s)[($say: $wesker, "An awful person.")]
+(after: 13s)[($say: $wesker, "Just terrible.")]
+(after: 15s)[($say: $wesker, "I hate him.")]
+(after: 18s)[($say: $wesker, "I must go outside and let out some steam.")]
+(after: 20s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+:: D4 I hope Golden Ratio is healthy. {"position":"3050,725","size":"100,100"}
+($say: $player, "I hope Golden Ratio is healthy.")
+(after: 2s)[($say: $wesker, "As do I.")]
+(after: 4s)[($say: $wesker, "I will share with her your wishes.")]
+(after: 7s)[($say: $wesker, "She will appreciate it")]
+(after: 11s)[($say: $wesker, "I am watching Jake and Golden Ratio playing in the backyard.")]
+(after: 14s)[($say: $wesker, "It seems that he wants to take her out in a bag.")]
+(after: 18s)[($say: $wesker, "He has been practicing with different bags.")]
+(after: 21s)[($say: $wesker, "She is very calm and patient with him.")]
+(after: 24s)[($say: $wesker, "Golden Ratio is a superior being.")]
+(after: 28s)[($say: $wesker, "The more I watch her, the more I realize how many others in this world take and take and take -- ")]
+(after: 30s)[($say: $wesker, "But never give.")]
+(after: 33s)[($say: $wesker, "Only a select few of us really matter.")]
+(after: 37s)[($say: $wesker, "Its quite aggravating.")]
+(after: 40s)[($say: $wesker, "Worse, when they don't even realize how useless they are.")]
+
+(after: 42s)[
+[[So many people suck. ->D4 So many people suck.]]
+[[Golden Ratio sounds awesome. ->D4 Golden Ratio sounds awesome.]]]
+
+
+:: D4 So many people suck. {"position":"2900,975","size":"100,100"}
+($say: $player, "So many people suck.
+")
+(set: $trust to it +1)
+(after: 2s)[($say: $wesker, "Yes yes, very much so.")]
+(after: 4s)[($say: $wesker, "Such a small handful actually matter.")]
+(after: 7s)[($say: $wesker, "The rest are fodder.")]
+(after: 11s)[($say: $wesker, "Worse than that, they are resource sinks.")]
+(after: 13s)[($say: $wesker, "It seems that our clinic appointment is soon.")]
+(after: 16s)[($say: $wesker, "I will be logging off now.")]
+(after: 20s)[($say: $wesker, "Jake has chosen a tote bag that Golden Ratio appears content to be carried in.")]
+(after: 23s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+:: D4 Will you keep her? {"position":"2425,675","size":"100,100"}
+($say: $player, "Will you keep her?")
+(after: 2s)[($say: $wesker, "Yes.")]
+(after: 4s)[($say: $wesker, "Not simply as a pet, but a companion.")]
+(after: 7s)[($say: $wesker, "I've decided to name her Golden Ratio.")]
+(after: 10s)[($say: $wesker, "Because she is beautiful.")]
+(after: 14s)[($say: $wesker, "Golden Ratio just purred. She must approve of the name.")]
+(after: 17s)[($say: $wesker, "Golden Ratio seems very thankful.")]
+(after: 20s)[($say: $wesker, "And she shows no fear of me.")]
+(after: 23s)[($say: $wesker, "Yet she is still respectful of me.")]
+(after: 25s)[($say: $wesker, "Smart girl.")]
+
+(after: 28s)[
+[[Are you prepared to take care of a cat? ->D4 Are you prepared to take care of a cat?]]
+[[You should sell her for money.->D4 You should sell her for money.]]]
+
+
+:: D4 Wow. Do you want a cookie or something? {"position":"2700,500","size":"100,100"}
+($say: $player, "Wow. Do you want a cookie or something?")
+(after: 2s)[($say: $wesker, "No.")]
+(after: 4s)[($say: $wesker, "Why would you say that")]
+(after: 7s)[($say: $wesker, "I do not understand.")]
+(after: 10s)[($say: $wesker, "If you yourself are hungry, then you should eat.")]
+(after: 13s)[($say: $wesker, "I've found a cat and decided to name her Golden Ratio.")]
+(after: 14s)[($say: $wesker, "Because she is beautiful.")]
+(after: 16s)[($say: $wesker, "Golden Ratio just purred. She must approve of the name.")]
+(after: 18s)[($say: $wesker, "Golden Ratio seems very thankful.")]
+(after: 20s)[($say: $wesker, "And she shows no fear of me.")]
+(after: 23s)[($say: $wesker, "Yet she is still respectful of me.")]
+(after: 25s)[($say: $wesker, "Smart girl.")]
+
+(after: 28s)[
+[[Are you prepared to take care of a cat? ->D4 Are you prepared to take care of a cat?]]
+[[You should sell her for money.->D4 You should sell her for money.]]]
+
+
+:: D4 You found a cat? {"position":"2475,500","size":"100,100"}
+(set: $trust to it+1)
+($say: $player, "You found a cat?")
+(after: 2s)[($say: $wesker, "Yes.")]
+(after: 5s)[($say: $wesker, "A small cat, indeed.")]
+(after: 8s)[($say: $wesker, "Left to rot in a muddy puddle.")]
+(after: 12s)[($say: $wesker, "She had a microchip, but the one's who initally owned her -- no longer desire her.")]
+(after: 15s)[($say: $wesker, "Pampered when a kitten, thrown out and abandoned as an adult.")]
+(after: 18s)[($say: $wesker, "What a cruel world this can be.")]
+
+
+(after: 20s)[
+[[Will you keep her? ->D4 Will you keep her?]]
+[[Eh...It's just a cat, you know? ->D4 Eh...It's just a cat, you know?]]]
+
+
+:: D4 You should sell her for money. {"position":"2575,975","size":"100,100"}
+($say: $player, "You should sell her for money.")
+(after: 2s)[($say: $wesker, "Now, why would I do that?")]
+(after: 4s)[($say: $wesker, "And think logically here.")]
+(after: 9s)[($say: $wesker, "For me, she is Golden Ratio, for others she is an abandoned street cat.")]
+(after: 12s)[($say: $wesker, "Her true value is priceless, but money-wise -- I'm sure I'd have to pay someone to take her off my hands.")]
+(after: 14s)[($say: $wesker, "But that is not something I will do.")]
+(after: 17s)[($say: $wesker, "I can see the value in her beauty and grace.")]
+(after: 20s)[($say: $wesker, "Unlike the fodder of this world.")]
+(after: 22s)[($say: $wesker, "She is calling for me.")]
+(after: 23s)[($say: $wesker, "Ciao.")]
+
+
+(after: 25s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+:: D4 Your son? {"position":"2725,1150","size":"100,100"}
+($say: $player, "Your son?")
+(after: 2s)[($say: $wesker, "Yes.")]
+(after: 4s)[($say: $wesker, "My son.")]
+(after: 7s)[($say: $wesker, "I have legal custody of him.")]
+(after: 10s)[($say: $wesker, "My ex-partner is always traveling, and did not even try to fight for it.")]
+(after: 13s)[($say: $wesker, "Yet whenever he's in the area, he always contacts my son.")]
+(after: 15s)[($say: $wesker, "And whenever he's son, my son always calls his name...")]
+(after: 18s)[($say: $wesker, "Asking me where that useless fool is...")]
+(after: 20s)[($say: $wesker, "How despicable.")]
+(after: 22s)[($say: $wesker, "chris.")]
+(after: 25s)[($say: $wesker, "That decrepit ape bastard.")]
+[[His name is chris? ->D4 His name is chris?]]
+
+
+
+
+
+
+
+:: D5 Albert, no groveling-- what's happening? {"position":"3325,600","size":"100,100"}
+($say: $player, "Albert, no groveling-- what's happening?
+")
+(set: $trust to it+1)
+(after: 2s)[($say: $wesker, "Ah, yes, (print: $name).")]
+(after: 4s)[($say: $wesker, "Thank you for that.")]
+(after: 7s)[($say: $wesker, "I needed it.")]
+(after: 10s)[($say: $wesker, "Jake is gone.")]
+(after: 13s)[($say: $wesker, "He went out to the park with Golden Ratio.")]
+(after: 16s)[($say: $wesker, "He insisted on going alone.")]
+(after: 19s)[($say: $wesker, "He wanted to show her his secret spots.")]
+(after: 21s)[($say: $wesker, "I've already contracted that rat bastard Chris.")]
+(after: 23s)[($say: $wesker, "But he's not even in the state.")]
+(after: 26s)[($say: $wesker, "Jake is very capable.")]
+(after: 29s)[($say: $wesker, "He has my DNA, afterall.")]
+(after: 31s)[($say: $wesker, "But he is still unpolished.")]
+(after: 34s)[($say: $wesker, "And Golden Ratio despite all of her qualities, is physically weak.")]
+(after: 37s)[($say: $wesker, "She's malnourished, and has a spine deformity.")]
+(after: 40s)[($say: $wesker, "It's not the first time Jake has run away from home.")]
+(after: 43s)[($say: $wesker, "But he did not bring any of Golden Ratio's medicine that we got yesterday -- so I do not think his absence is of choice.")]
+[[I'm here for you. ->D5 I'm here for you. ]]
+
+
+:: D5 Deal with it. {"position":"3450,400","size":"100,100"}
+
+($say: $player, "Deal with it.")
+(after: 2s)[($say: $wesker, "That is what I was doing.")]
+(after: 4s)[($say: $wesker, "It seems you have no interest in it.")]
+(after: 7s)[($say: $wesker, "I will take my leave.")]
+(after: 9s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+:: D5 Hello Albert. {"position":"2925,500","size":"100,100"}
+($say: $player, "Hello Albert.")
+(after: 2s)[($say: $wesker, "Yes, hello (print: $name).")]
+(after: 4s)[($say: $wesker, "It has been a wonderful day.")]
+(after: 7s)[($say: $wesker, "Jake seems to actually like me.")]
+(after: 10s)[($say: $wesker, "Fatherhood.")]
+(after: 13s)[($say: $wesker, "Parenthood.")]
+(after: 16s)[($say: $wesker, "I've excelled at everything other than this.")]
+(after: 19s)[($say: $wesker, "However, thanks to Golden Ratio, it seems that things will begin to change around here.")]
+(after: 21s)[($say: $wesker, "Later today, we will take her to the clinic.")]
+(after: 23s)[($say: $wesker, "And then Jake wants us to visit the pet store.")]
+(after: 25s)[($say: $wesker, "'us'")]
+(after: 28s)[($say: $wesker, "I cannot remember the last time Jake has asked me to go somewhere with him.")]
+(after: 30s)[
+[[Good for you, Albert. ->D4 Good for you, Albert.]]
+[[I hope Golden Ratio is healthy. ->D4 I hope Golden Ratio is healthy.]]]
+
+
+:: D5 I'm here for you.\  {"position":"3325,775","size":"100,100"}
+($say: $player, "I'm here for you.
+")
+(set: $trust to it+2)
+(after: 2s)[($say: $wesker, "Yes, (print: $name).")]
+(after: 4s)[($say: $wesker, "Thank you.")]
+(after: 7s)[($say: $wesker, "I am aware of that.")]
+(after: 10s)[($say: $wesker, "I have a prototype bioweapon that is finally ready for testing.")]
+(after: 13s)[($say: $wesker, "They are ant based")]
+(after: 15s)[($say: $wesker, "Ants have an extrodinary sense of smell.")]
+(after: 17s)[($say: $wesker, "I've given them some of Jake's chemical signal.")]
+(after: 20s)[($say: $wesker, "I need to concentrate on their updates now.")]
+(after: 23s)[($say: $wesker, "Thank you for being there for me.")]
+(after: 25s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+:: D5 That sounds like a boring day. {"position":"3100,500","size":"100,100"}
+
+($say: $player, "That sounds like a boring day.")
+(after: 2s)[($say: $wesker, "Ah.")]
+(after: 4s)[($say: $wesker, "Understood.")]
+(after: 7s)[($say: $wesker, "I will return to my boring day then.")]
+(after: 9s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+(set: $trust to it-1)
+
+
+:: D5 What's going on?\  {"position":"3300,400","size":"100,100"}
+($say: $player, "What's going on?")
+(after: 2s)[($say: $wesker, "I've made a grave mistake.")]
+(after: 4s)[($say: $wesker, "I can barely believe it myself.")]
+(after: 7s)[($say: $wesker, "I supposed love has made me stupid.")]
+(after: 10s)[($say: $wesker, "Not the first time I've been drunk on this feeling, and done something regretful.")]
+[[Albert, no groveling-- what's happening? ->D5 Albert, no groveling-- what's happening?]]
+
+
+:: D7 Albert? {"position":"4050,1000","size":"100,100"}
+($say: $player, "Albert?")
+(after: 3s) [$systemnotif[(print: $wesker's name) has left the chat.]]
+
+
+:: D7 I was so worried. {"position":"3825,350","size":"100,100"}
+($say: $player, "I was so worried.")
+(after: 2s)[($say: $wesker, "Thank you.")]
+(after: 4s)[($say: $wesker, "I'm not sure how to say this.")]
+(after: 7s)[($say: $wesker, "But Golden Ratio is no longer")]
+(after: 10s)[($say: $wesker, "She has passed on.")]
+
+(after: 12s)[
+[[Oh no...->D7 Oh no...]]
+[[I'm so sorry. ->D7 I'm so sorry. ]]]
+
+
+
+:: D7 I'm so so sorry. {"position":"4125,800","size":"100,100"}
+($say: $player, "I'm so so sorry.")
+(after: 2s)[($say: $wesker, "I've never felt this sort of rage before.")]
+(after: 4s)[($say: $wesker, "My ungrateful and bald son in the hospital.")]
+(after: 7s)[($say: $wesker, "My beautiful cat dead.")]
+(after: 10s)[($say: $wesker, "All because some hooligans had nothing better to do.")]
+(after: 13s)[($say: $wesker, "There are too many useless and decrepit beings in this world.")]
+(after: 15s)[($say: $wesker, "Those who have grown soft and dumb from an easy access to resource.")]
+(after: 18s)[($say: $wesker, "Lack of principle.")]
+(after: 20s)[($say: $wesker, "This is unforgivable.")]
+(after: 22s)[
+[[Albert?->D7 Albert?]]
+]
+
+
+
+:: D7 I'm so sorry.\  {"position":"3825,600","size":"100,100"}
+($say: $player, "I'm so sorry.")
+(after: 2s)[($say: $wesker, "It seems that last night someone tried to mug Jake.")]
+(after: 4s)[($say: $wesker, "He must've been holding the bag like it was the most precious thing.")]
+(after: 7s)[($say: $wesker, "Because he was.")]
+(after: 10s)[($say: $wesker, "A group of good-for-nothings ganged up on him.")]
+(after: 13s)[($say: $wesker, "Jake was doing well until one of the bastards tore the bag from it's handles.")]
+(after: 15s)[($say: $wesker, "Jake heard her scream and dropped everything to make sure she was okay.")]
+(after: 18s)[($say: $wesker, "It seems during that moment, he was hit from the back with a blunt object.")]
+(after: 21s)[($say: $wesker, "A couple feet from where he was found was all the contents of the bag -- strewn around and abused.")]
+(after: 24s)[($say: $wesker, "Jake's headphones, his wallet, and Golden Ratio...")]
+(after: 27s)[($say: $wesker, "Why did they have to beat her to?")]
+(after: 30s)[($say: $wesker, "She was so gentle and small.")]
+
+
+(after: 32s)[
+[[Some people just can't be helped.->D7 Some people just can't be helped.]]
+[[I'm so so sorry. ->D7 I'm so so sorry.]]]
+
+
+
+:: D7 Oh no... {"position":"3975,575","size":"100,100"}
+($say: $player, "Oh no...")
+(after: 2s)[($say: $wesker, "It seems that last night someone tried to mug Jake.")]
+(after: 4s)[($say: $wesker, "He must've been holding the bag like it was the most precious thing.")]
+(after: 7s)[($say: $wesker, "Because he was.")]
+(after: 10s)[($say: $wesker, "A group of good-for-nothings ganged up on him.")]
+(after: 13s)[($say: $wesker, "Jake was doing well until one of the bastards tore the bag from it's handles.")]
+(after: 15s)[($say: $wesker, "Jake heard her scream and dropped everything to make sure she was okay.")]
+(after: 18s)[($say: $wesker, "It seems during that moment, he was hit from the back with a blunt object.")]
+(after: 21s)[($say: $wesker, "A couple feet from where he was found was all the contents of the bag -- strewn around and abused.")]
+(after: 24s)[($say: $wesker, "Jake's headphones, his wallet, and Golden Ratio...")]
+(after: 27s)[($say: $wesker, "Why did they have to beat her to?")]
+(after: 30s)[($say: $wesker, "She was so gentle and small.")]
+
+
+(after: 32s)[
+[[Some people just can't be helped.->D7 Some people just can't be helped.]]
+[[I'm so so sorry. ->D7 I'm so so sorry.]]]
+
+
+
+:: D7 Some people just can't be helped. {"position":"3975,800","size":"100,100"}
+($say: $player, "Some people just can't be helped.")
+(after: 2s)[($say: $wesker, "I've never felt this sort of rage before.")]
+(after: 4s)[($say: $wesker, "My ungrateful and bald son in the hospital.")]
+(after: 7s)[($say: $wesker, "My beautiful cat dead.")]
+(after: 10s)[($say: $wesker, "All because some hooligans had nothing better to do.")]
+(after: 13s)[($say: $wesker, "There are too many useless and decrepit beings in this world.")]
+(after: 15s)[($say: $wesker, "Those who have grown soft and dumb from an easy access to resource.")]
+(after: 18s)[($say: $wesker, "Lack of priciple.")]
+(after: 20s)[($say: $wesker, "This is unforgivable.")]
+(after: 22s)[
+[[Albert?->D7 Albert?]]
+]
+
+
+
+:: D7 That's awesome, Albert! {"position":"3700,350","size":"100,100"}
+($say: $player, "That's awesome, Albert!")
+(after: 2s)[($say: $wesker, "Thank you.")]
+(after: 4s)[($say: $wesker, "I'm not sure how to say this.")]
+(after: 7s)[($say: $wesker, "But Golden Ratio is no longer")]
+(after: 10s)[($say: $wesker, "She has passed on.")]
+
+(after: 12s)[
+[[Oh no...->D7 Oh no...]]
+[[I'm so sorry. ->D7 I'm so sorry. ]]]
+
+
+
+:: D8 Albert! {"position":"4250,375","size":"100,100"}
+($say: $player, "Albert!")
+(after: 2s)[($say: $wesker, "(print: $name)")]
+(after: 4s)[($say: $wesker, "I'm glad you're here.")]
+
+(after: 6s)[
+[[Talk to me!->D8 Talk to me!]]
+[[Are you okay? ->D8 Are you okay?]]]
+
+
+:: D8 Are you okay? {"position":"4475,600","size":"100,100"}
+($say: $player, "Are you okay?")
+(after: 2s)[($say: $wesker, "I've been better.")]
+(after: 4s)[($say: $wesker, "But I am fine.")]
+(after: 6s)[($say: $wesker, "Just thinking.")]
+(after: 9s)[($say: $wesker, "Does every life really matter?")]
+(after: 11s)[
+[[Yes. Every life is precious.->D8 Yes. Every life is precious.]]
+[[No, some deserve extinction. ->D8 No, some deserve extinction.]]]
+
+
+:: D8 Do you wish you never met Golden Ratio? {"position":"4450,1125","size":"100,100"}
+($say: $player, "Do you wish you never met Golden Ratio?")
+(after: 2s)[($say: $wesker, "No.")]
+(after: 4s)[($say: $wesker, "I'm glad that it was me who found her.")]
+(after: 6s)[($say: $wesker, "Even if it were only for a day.")]
+(after: 10s)[($say: $wesker, "She experienced the greatest love and care.")]
+(after: 13s)[($say: $wesker, "She was treated how she shoudl've been her whole life.")]
+(after: 16s)[($say: $player, "She is thankful.")]
+(after: 19s)[($say: $wesker, "I am too.")]
+(after: 21s)[($say: $wesker, "I miss her.")]
+(after: 23s)[($say: $wesker, "We shared a pillow the night I brought her home.")]
+(after: 25s)[($say: $wesker, "She purred when I opened my eyes in the morning.")]
+(after: 27s)[
+[[She was an awesome kitty. ->D8 She was an awesome kitty.]]
+]
+
+
+
+
+
+
+:: D8 End them all. {"position":"4675,950","size":"100,100"}
+($say: $player, "End them all.")
+(after: 2s)[($say: $wesker, "I will.")]
+(after: 4s)[($say: $wesker, "You should come to my lab")]
+(after: 6s)[($say: $wesker, "I am unsure if the virus will spare you.")]
+(after: 9s)[($say: $wesker, "You can stay safe in my bunker until the virus subsides.")]
+(after: 11s)[($say: $wesker, "Or I will develop a vaccine for you.")]
+(after: 14s)[($say: $wesker, "I will handle it.")]
+(after: 16s)[
+[[Release the virus.->D8 Release the virus.]]
+[[Wait, go back. ->Day8]]]
+
+
+
+:: D8 Forgive the world. {"position":"4450,1450","size":"100,100"}
+(set: $gameState to "Ending_StopWesker")
+
+
+:: D8 No, some deserve extinction. {"position":"4625,725","size":"100,100"}
+($say: $player, "No, some deserve extinction.")
+(after: 2s)[($say: $wesker, "I have an experimental bioweapon.")]
+(after: 4s)[($say: $wesker, "It's purpose is to cull those that I deem unworthy.")]
+(after: 6s)[($say: $wesker, "But I am still working on extracting the particular gene that makes people weak.")]
+(after: 9s)[($say: $wesker, "That makes people unforgiveable.")]
+(after: 11s)[($say: $wesker, "That makes them deserve to rot and fester.")]
+(after: 14s)[($say: $wesker, "I'm thinking about releasing it early.")]
+(after: 17s)[($say: $wesker, "For Golden Ratio.")]
+
+(after: 19s)[
+[[End them all.->D8 End them all.]]
+[[To live is to suffer. ->D8 To live is to suffer.]]]
+
+
+:: D8 Release the virus. {"position":"4675,1150","size":"100,100"}
+(set: $gameState to "Ending_SupportWesker")
+
+
+:: D8 She was an awesome kitty. {"position":"4450,1275","size":"100,100"}
+($say: $player, "She was an awesome kitty.")
+(after: 2s)[($say: $wesker, "Yes.")]
+(after: 6s)[($say: $wesker, "Would you like to come over this evening, to watch a movie with Jake and me?")]
+(after: 10s)[($say: $wesker, "I am unsure how far away you are, so if you need a flight ticket I will cover the fee.")]
+(after: 13s)[($say: $wesker, "Jake and I could use the distraction.")]
+
+(after: 15s)[
+[[Forgive the world. ->D8 Forgive the world.]]
+[[Wait, go back. ->Day8]]]
+
+
+:: D8 Talk to me! {"position":"4250,550","size":"100,100"}
+($say: $player, "Talk to me!")
+(after: 2s)[($say: $wesker, "I've been better.")]
+(after: 4s)[($say: $wesker, "But I am fine.")]
+(after: 6s)[($say: $wesker, "Just thinking.")]
+(after: 9s)[($say: $wesker, "Does every life really matter?")]
+(after: 11s)[
+[[Yes. Every life is precious.->D8 Yes. Every life is precious.]]
+[[No, some deserve extinction. ->D8 No, some deserve extinction.]]]
+
+
+:: D8 To live is to suffer. {"position":"4450,975","size":"100,100"}
+($say: $player, "To live is to suffer.")
+(after: 2s)[($say: $wesker, "To live is to suffer.")]
+(after: 4s)[($say: $wesker, "Am I supposed to enjoy this suffering?")]
+(after: 6s)[($say: $player, "To love is the greatest suffering.")]
+(after: 10s)[($say: $wesker, "But it has also brought my greatest joys.")]
+(after: 12s)[
+[[Do you wish you never met Golden Ratio? ->D8 Do you wish you never met Golden Ratio?]]
+]
+
+
+:: D8 Yes. Every life is precious. {"position":"4475,725","size":"100,100"}
+($say: $player, "Yes. Every life is precious.")
+(after: 2s)[($say: $wesker, "How can that be possible?")]
+(after: 4s)[($say: $wesker, "How can the cretins who murdered my Golden Ratio be precious.")]
+(after: 8s)[($say: $wesker, "What am I supposed to do?")]
+(after: 12s)[($say: $wesker, "With all of this hate.")]
+(after: 15s)[($say: $wesker, "With this anger.")]
+
+(after: 17s)[
+[[End them all.->D8 End them all.]]
+[[To live is to suffer. ->D8 To live is to suffer.]]]
+
+
 :: Day 1 [day1] {"position":"800,275","size":"100,100"}
 Connecting...
 (after: 2s)[(goto: "D1 Name")]
@@ -293,13 +816,31 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 [[What's wrong? You can talk to me about it.->D2 Talk to me]]
 
 
-:: Day3 [day3] {"position":"2000,275","size":"100,100"}
+:: Day3 [day3] {"position":"1925,250","size":"100,100"}
 $systemnotif[(print: $wesker's name) has entered the chat.]
-(set: $pet to "known")
+(set: $pet to it+1)
 
 (after: 2s)[($say: $wesker, "(print: $name).")]
 (after: 4s)[($say: $wesker, "You're here.")]
-(after: 7s)+(if: $trust >= 1)[($say: $wesker, "I've been expecting you.")]
+(after: 7s)[($say: $wesker, "A surpise to see you.")]
+(after: 8s)[($say: $wesker, "Several days now")]
+(after: 11s)[($say: $wesker, "Since you and I have first met.")]
+(after: 14s)[($say: $wesker, "You don't see to use the internet much.")]
+(after: 17s)[($say: $wesker, "You aren't here very often.")]
+(after: 20s)[($say: $wesker, "Say (print: $name), how do you feel about pets?")]
+
+(after: 18s)[
+[[I hate them. Waste of time and money.->D3 I hate them. Waste of time and money.]]
+[[I like them, but I cannot have one now. ->D3 I like them, but I cannot have one now. ]]]
+
+
+:: Day3 Trust [day3 trust1] {"position":"2075,250","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+(set: $pet to it+1)
+
+(after: 2s)[($say: $wesker, "(print: $name).")]
+(after: 4s)[($say: $wesker, "You're here.")]
+(after: 7s)[($say: $wesker, "I've been expecting you.")]
 (after: 8s)[($say: $wesker, "Several days now")]
 (after: 11s)[($say: $wesker, "Since you and I have first met.")]
 (after: 14s)[($say: $wesker, "The internet is such a strange place.")]
@@ -309,6 +850,84 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 (after: 18s)[
 [[I hate them. Waste of time and money.->D3 I hate them. Waste of time and money.]]
 [[I like them, but I cannot have one now. ->D3 I like them, but I cannot have one now. ]]]
+
+
+:: Day4 [day4] {"position":"2625,250","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+
+(after: 2s)[($say: $wesker, "Hello.")]
+(after: 4s)[($say: $wesker, "It seems that you are online.")]
+(after: 7s)[($say: $wesker, "I was outside today, and became a hero.")]
+(after: 11s)[($say: $wesker, "There was a neglected creature, and I found her, and took her in.")]
+(after: 13s)[($say: $wesker, "I'd been wanting a pet.")]
+(after: 15s)[($say: $wesker, "Now she is here -- purring in my pocket.")]
+(after: 18s)[
+[[You found a cat? ->D4 You found a cat?]]
+[[Wow. Do you want a cookie or something? ->D4 Wow. Do you want a cookie or something?]]]
+
+
+:: Day4 Pet [day4 pet1] {"position":"2425,250","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+
+(after: 2s)[($say: $wesker, "(print: $name).")]
+(after: 4s)[($say: $wesker, "What we were talking about the other day.")]
+(after: 7s)[($say: $wesker, "I have adopted a pet.")]
+(after: 8s)[($say: $wesker, "Instead of me going to her, she came to me.")]
+(after: 11s)[($say: $wesker, "I heard this quiet cry from a back alley.")]
+(after: 14s)[($say: $wesker, "And she was there -- soiled and in need of help.")]
+(after: 17s)[($say: $wesker, "I lent out my gracious hand.")]
+(after: 20s)[($say: $wesker, "Now she is here -- napping in my pocket.")]
+
+(after: 23s)[
+[[You found a cat? ->D4 You found a cat?]]
+[[Wow. Do you want a cookie or something? ->D4 Wow. Do you want a cookie or something?]]]
+
+
+:: Day5 [day5] {"position":"2975,225","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+
+(after: 2s)[($say: $wesker, "Greetings.")]
+(after: 4s)[($say: $wesker, "I've spent most of today with Jake -- my son.")]
+(after: 7s)[($say: $wesker, "He has been enjoying time with Golden Ratio, the cat.")]
+(after: 11s)[($say: $wesker, "It seems bringing her home was a great decision.")]
+(after: 13s)[($say: $wesker, "Figures.")]
+(after: 15s)[($say: $wesker, "I am the one who made that decision.")]
+(after: 18s)[
+[[Hello Albert. ->D5 Hello Albert.]]
+[[That sounds like a boring day.->D5 That sounds like a boring day.]]]
+
+
+:: Day6 [Day6 day6] {"position":"3325,225","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+(after: 2s)[($say: $wesker, "Ah, (print: $name).")]
+(after: 4s)[($say: $wesker, "Something horrible has happened.")]
+(after: 6s)[
+[[What's going on? ->D5 What's going on? ]]
+[[Deal with it.->D5 Deal with it.]]]
+
+
+:: Day7 [day7] {"position":"4100,225","size":"100,100"}
+(set: $gameState to "Ending_MeOnly")
+
+
+:: Day7 trust [day7 trust5] {"position":"3700,225","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+(after: 2s)[($say: $wesker, "(print: $name).")]
+(after: 4s)[($say: $wesker, "I've been waiting for you.")]
+(after: 7s)[($say: $wesker, "The bioweapons have found Jake, and retrieved him for me.")]
+
+(after: 9s)[
+[[That's awesome, Albert! ->D7 That's awesome, Albert!]]
+[[I was so worried. ->D7 I was so worried.]]]
+
+
+
+:: Day8 [day8] {"position":"4325,225","size":"100,100"}
+$systemnotif[(print: $wesker's name) has entered the chat.]
+
+(after: 2s)[
+[[Albert! ->D8 Albert!]]
+]
 
 
 :: Startup [startup] {"position":"525,275","size":"100,100"}
@@ -331,4 +950,8 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 (output:)[(print: '<div class="msg ' + _w's side + '">' + _img + '<div class="msg-body"><div class="msg-name" style="color: ' + _w's color + '">' + _w's name + '</div><div class="bubble">' + _text + '</div></div></div>')]
 ]))
 
+
+
+
+:: Untitled Passage {"position":"3275,950","size":"100,100"}
 

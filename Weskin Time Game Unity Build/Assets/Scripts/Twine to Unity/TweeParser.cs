@@ -107,6 +107,8 @@ namespace SimpleTwineDialogue
             var matches = passageRegex.Matches(text);
             foreach (Match match in matches)
             {
+                // Twine escapes leading/trailing spaces in names with a backslash ("\ D1 Name"),
+                // so strip backslashes and spaces to match the links.
                 var title = match.Groups["title"].Value.Replace("\\", "").Trim();
                 
                 // Skip special Twine passages that contain metadata, not story content

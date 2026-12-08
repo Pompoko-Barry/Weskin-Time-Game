@@ -7830,7 +7830,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimpleTwineDialogue.ChatView
   tweeFile: {fileID: 4900000, guid: 295c7f0f5de0b4dc6800ca6f7e748f01, type: 3}
   dayTagPrefix: day
-  requirementVariable: trust
   nameInputTag: nameinput
   afterNamePassage: Day 1
   playerName: You

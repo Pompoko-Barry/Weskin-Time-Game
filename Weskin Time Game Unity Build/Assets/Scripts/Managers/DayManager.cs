@@ -6,6 +6,7 @@ using UnityEngine;
 /// Keeps track of the current day and shows it on screen ("Day 1", "Day 2", ...).
 /// Call DayManager.Instance.EndDay() from the bed, and EnergyManager calls it when the player faints.
 /// Other scripts listen to OnDayStarted / OnDayEnded instead of talking to each other directly.
+/// If a script starts an ending while the day is ending (e.g. MissedChatEnding), no new day starts.
 /// </summary>
 public class DayManager : MonoBehaviour
 {
@@ -39,7 +40,15 @@ public class DayManager : MonoBehaviour
     /// <summary>Ends today, starts tomorrow, and sends the player back to their room.</summary>
     public void EndDay()
     {
+        // Already in an ending: the game is over, no more days.
+        if (InEnding())
+            return;
+
         OnDayEnded?.Invoke(CurrentDay);
+
+        // Something listening to OnDayEnded started an ending: stop here.
+        if (InEnding())
+            return;
 
         CurrentDay++;
         UpdateText();
@@ -47,6 +56,12 @@ public class DayManager : MonoBehaviour
 
         if (GameStateManager.Instance != null)
             GameStateManager.Instance.ChangeState(GameState.Room);
+    }
+
+    private bool InEnding()
+    {
+        var gsm = GameStateManager.Instance;
+        return gsm != null && gsm.CurrentState.ToString().StartsWith("Ending");
     }
 
     private void UpdateText()
