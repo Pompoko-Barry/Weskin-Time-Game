@@ -41,6 +41,7 @@ public class GameStateManager : MonoBehaviour
     {
         roomCamera.SetActive(false);
         workCamera.SetActive(false);
+        //endCamera.SetActive(false);
     }
 
 
