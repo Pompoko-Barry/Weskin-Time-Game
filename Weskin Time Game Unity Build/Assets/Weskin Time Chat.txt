@@ -210,7 +210,7 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 [[Okay, I believe you.->D3 Okay, I believe you.]]]
 
 
-:: D3 I hate them. Waste of time and money. {"position":"2125,500","size":"100,100"}
+:: D3 I hate them. Waste of time and money. {"position":"2225,500","size":"100,100"}
 ($say: $player, "I hate them. Waste of time and money.")
 (after: 2s)[($say: $wesker, "I see.")]
 (after: 5s)[($say: $wesker, "Hate is quite the sentiment.")]
@@ -229,7 +229,25 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 [[I didn't expect you to want a pet. ->D3 I didn't expect you to want a pet.]]]
 
 
-:: D3 I like them, but I cannot have one now.\  {"position":"1925,500","size":"100,100"}
+:: D3 I have a little buddy right now! They are the light on my life.\  {"position":"1850,500","size":"100,100"}
+($say: $player, "I have a little buddy right now! They are the light on my life.")
+(after: 2s)[($say: $wesker, "I see.")]
+(after: 4s)[($say: $wesker, "That sounds like you.")]
+(after: 8s)[($say: $wesker, "Or with what little info I have -- it seems to line up.")]
+(after: 11s)[($say: $wesker, "I've been thinking of getting one myself.")]
+(after: 14s)[($say: $wesker, "A pet might fill the void I feel within myself.")]
+(after: 17s)[($say: $wesker, "I went to the shelter today, after work.")]
+(after: 20s)[($say: $wesker, "I perused a bit.")]
+(after: 23s)[($say: $wesker, "All I saw were animals, though, sadly.")]
+(after: 26s)[($say: $wesker, "I don't want a dull beast -- I want a life-long partner.")]
+(after: 29s)[($say: $wesker, "Perhaps some other time, I will visit again.")]
+
+(after: 18s)[
+[[That sounds like a good plan.->D3 That sounds like a good plan..]]
+[[I didn't expect you to want a pet. ->D3 I didn't expect you to want a pet.]]]
+
+
+:: D3 I like them, but I cannot have one now.\  {"position":"2025,500","size":"100,100"}
 ($say: $player, "I like them, but I cannot have one now.")
 (after: 2s)[($say: $wesker, "I see.")]
 (after: 4s)[($say: $wesker, "That sounds like you.")]
@@ -724,7 +742,9 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 (after: 9s)[($say: $wesker, "You can stay safe in my bunker until the virus subsides.")]
 (after: 11s)[($say: $wesker, "Or I will develop a vaccine for you.")]
 (after: 14s)[($say: $wesker, "I will handle it.")]
-(after: 16s)[
+(after: 17s)[($say: $wesker, "While I'm preparing that.")]
+(after: 20s)[($say: $wesker, "Why don't I show you the ant-based bioweapons that I've also been working on?")]
+(after: 22s)[
 [[Release the virus.->D8 Release the virus.]]
 [[Wait, go back. ->Day8]]]
 
@@ -831,7 +851,8 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 
 (after: 18s)[
 [[I hate them. Waste of time and money.->D3 I hate them. Waste of time and money.]]
-[[I like them, but I cannot have one now. ->D3 I like them, but I cannot have one now. ]]]
+[[I like them, but I cannot have one now. ->D3 I like them, but I cannot have one now. ]]
+[[I have a little buddy right now! They are the light on my life. ->D3 I have a little buddy right now! They are the light on my life. ]]]
 
 
 :: Day3 Trust [day3 trust1] {"position":"2075,250","size":"100,100"}
@@ -850,6 +871,7 @@ $systemnotif[(print: $wesker's name) has entered the chat.]
 (after: 18s)[
 [[I hate them. Waste of time and money.->D3 I hate them. Waste of time and money.]]
 [[I like them, but I cannot have one now. ->D3 I like them, but I cannot have one now. ]]]
+[[I have a little buddy right now! They are the light on my life. ->D3 I have a little buddy right now! They are the light on my life. ]]]
 
 
 :: Day4 [day4] {"position":"2625,250","size":"100,100"}

@@ -125,28 +125,28 @@ public class GameStateManager : MonoBehaviour
             //Time.timeScale = 1f;
             workCamera.SetActive(true);
             mainCanvas.SetActive(false);
-            
+            homelessCanvas.SetActive(true);
             break;
 
             case GameState.Ending_MeOnly:
            // Time.timeScale = 1f;
            mainCanvas.SetActive(false);
             workCamera.SetActive(true);
-
+            meOnlyCanvas.SetActive(true);
             break;
 
             case GameState.Ending_StopWesker:
            // Time.timeScale = 1f;
            mainCanvas.SetActive(false);
             workCamera.SetActive(true);
-
+            stopCanvas.SetActive(true);
             break;
 
             case GameState.Ending_SupportWesker:
            // Time.timeScale = 1f;
            mainCanvas.SetActive(false);
             workCamera.SetActive(true);
-
+            supportCanvas.SetActive(true);
             break;
 
             case GameState.Calender:
