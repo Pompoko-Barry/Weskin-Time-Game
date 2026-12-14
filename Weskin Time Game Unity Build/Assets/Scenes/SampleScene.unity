@@ -376,6 +376,7 @@ GameObject:
   - component: {fileID: 47886405}
   - component: {fileID: 47886407}
   - component: {fileID: 47886409}
+  - component: {fileID: 47886410}
   - component: {fileID: 47886406}
   - component: {fileID: 47886408}
   m_Layer: 0
@@ -394,7 +395,7 @@ Transform:
   m_GameObject: {fileID: 47886404}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -13.245911, y: 3.4111633, z: 9.003373}
+  m_LocalPosition: {x: -11.7, y: 3.4111633, z: 9.003373}
   m_LocalScale: {x: 1.9580731, y: 2.0447798, z: 0.996627}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -627,6 +628,20 @@ MonoBehaviour:
   endsDay: 0
   doorSound: {fileID: 8300000, guid: 925466d5af4894710b44eb0a1b0489b7, type: 3}
   audioSource: {fileID: 1963495408}
+--- !u!114 &47886410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47886404}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 195812d67403b42c3b6f78958cc376b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverScale
+  hoverMultiplier: 1.1
+  originalScale: {x: 0, y: 0, z: 0}
 --- !u!1 &92101787
 GameObject:
   m_ObjectHideFlags: 0
@@ -1969,6 +1984,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
+  - component: {fileID: 330585548}
   m_Layer: 0
   m_Name: Room Camera
   m_TagString: MainCamera
@@ -2096,6 +2112,22 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &330585548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56666c5a40171f54783dd416a44f42bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.Physics2DRaycaster
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_MaxRayIntersections: 0
 --- !u!1 &344571552
 GameObject:
   m_ObjectHideFlags: 0
@@ -2728,6 +2760,97 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &475229617
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 475229618}
+  - component: {fileID: 475229620}
+  - component: {fileID: 475229619}
+  m_Layer: 0
+  m_Name: EndZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &475229618
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475229617}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 21.6, y: 4.3, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 714776552}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!61 &475229619
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475229617}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -1.0208311, y: 0.016465187}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 3.0416622, y: 5.8736486}
+  m_EdgeRadius: 0
+--- !u!114 &475229620
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 475229617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae5f512907cd94e6989d4814ea6c255c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LostItemZone
 --- !u!1 &479718479
 GameObject:
   m_ObjectHideFlags: 0
@@ -4247,7 +4370,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &714776549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4363,6 +4486,7 @@ Transform:
   - {fileID: 924846272}
   - {fileID: 1340302450}
   - {fileID: 1631573326}
+  - {fileID: 475229618}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!81 &714776553
@@ -4596,6 +4720,7 @@ GameObject:
   m_Component:
   - component: {fileID: 737242780}
   - component: {fileID: 737242783}
+  - component: {fileID: 737242784}
   - component: {fileID: 737242782}
   - component: {fileID: 737242781}
   m_Layer: 0
@@ -4742,6 +4867,20 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &737242784
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 737242779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 195812d67403b42c3b6f78958cc376b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverScale
+  hoverMultiplier: 1.1
+  originalScale: {x: 0, y: 0, z: 0}
 --- !u!1 &742546936
 GameObject:
   m_ObjectHideFlags: 0
@@ -4777,7 +4916,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -472, y: 545}
+  m_AnchoredPosition: {x: -472, y: 554}
   m_SizeDelta: {x: -1820, y: 108.4144}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &773291538
@@ -4905,7 +5044,8 @@ MonoBehaviour:
   counterText: {fileID: 1289463430}
   spawner: {fileID: 1340302451}
   payPerCorrect: 3
-  penaltyPerWrong: 9
+  penaltyPerWrong: 7.5
+  feePerMissed: 0.25
   allowNegativePay: 1
   payPanel: {fileID: 2044229475}
   payText: {fileID: 1478220285}
@@ -5219,7 +5359,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.67402, y: -205}
+  m_AnchoredPosition: {x: -0.67402, y: -143}
   m_SizeDelta: {x: 598.861, y: 257.16}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &792352295
@@ -5245,7 +5385,10 @@ MonoBehaviour:
   m_text: 'From uppermanagement: I don''t care if it get''s confusing, it''s still 
     possible to do.
 
-    I don''t pay you to speak up and try to change the system.'
+    I don''t pay you to speak up and try to change the system.
+
+    BTW
+    -- these materials ARE NOT free! Will dock pay for the found wasted items. '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ab71441f2c1964c02b300ccd7eed20ee, type: 2}
   m_sharedMaterial: {fileID: -3738138070330049593, guid: ab71441f2c1964c02b300ccd7eed20ee, type: 2}
@@ -5272,8 +5415,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 35
+  m_fontSizeBase: 35
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5654,7 +5797,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.674, y: 259.089}
+  m_AnchoredPosition: {x: -0.674, y: 279}
   m_SizeDelta: {x: 526.101, y: 144.378}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &844739027
@@ -6126,10 +6269,10 @@ RectTransform:
   - {fileID: 856548301}
   m_Father: {fileID: 971484022}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 8, y: 510.46942}
-  m_SizeDelta: {x: 286.2404, y: 59.061}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 8, y: -70}
+  m_SizeDelta: {x: -1633.7596, y: 59.060974}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &922606772
 MonoBehaviour:
@@ -7638,6 +7781,7 @@ GameObject:
   - component: {fileID: 1218134679}
   - component: {fileID: 1218134681}
   - component: {fileID: 1218134682}
+  - component: {fileID: 1218134683}
   - component: {fileID: 1218134680}
   m_Layer: 0
   m_Name: Calendar
@@ -7782,6 +7926,20 @@ MonoBehaviour:
   endsDay: 0
   doorSound: {fileID: 8300000, guid: d38c065d003fd461abfa274f4fff3038, type: 3}
   audioSource: {fileID: 1963495408}
+--- !u!114 &1218134683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1218134678}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 195812d67403b42c3b6f78958cc376b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverScale
+  hoverMultiplier: 1.1
+  originalScale: {x: 0, y: 0, z: 0}
 --- !u!1 &1231688488
 GameObject:
   m_ObjectHideFlags: 0
@@ -9183,9 +9341,9 @@ MonoBehaviour:
   - {r: 0.36078432, g: 0.7019608, b: 1, a: 1}
   - {r: 0.8117647, g: 0.2784314, b: 0.28235295, a: 1}
   - {r: 1, g: 0.85882354, b: 0.33333334, a: 1}
-  startInterval: 0.5
-  minInterval: 0.5
-  speedUpAmount: 0.5
+  startInterval: 3
+  minInterval: 1
+  speedUpAmount: 1.2
 --- !u!1 &1369818699
 GameObject:
   m_ObjectHideFlags: 0
@@ -10602,6 +10760,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1560050260}
   - component: {fileID: 1560050261}
+  - component: {fileID: 1560050267}
   - component: {fileID: 1560050264}
   - component: {fileID: 1560050263}
   - component: {fileID: 1560050262}
@@ -10650,6 +10809,10 @@ MonoBehaviour:
   chatCanvas: {fileID: 1836922834}
   laptopCanvas: {fileID: 388095312}
   calendarCanvas: {fileID: 1716339204}
+  homelessCanvas: {fileID: 0}
+  meOnlyCanvas: {fileID: 0}
+  supportCanvas: {fileID: 0}
+  stopCanvas: {fileID: 0}
 --- !u!114 &1560050262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10741,6 +10904,20 @@ MonoBehaviour:
   holdTime: 0.6
   fadeInTime: 0.8
   blackSound: {fileID: 8300000, guid: 32b15a7bc47ee4f50946fb78f4b0d52e, type: 3}
+--- !u!114 &1560050267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1560050259}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b4ed6207a457441591babcaee869ee1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CheckpointManager
+  chatView: {fileID: 1388428267}
+  checkpointDay: 4
 --- !u!1 &1586553199
 GameObject:
   m_ObjectHideFlags: 0
@@ -11465,6 +11642,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1701682505}
   - component: {fileID: 1701682506}
+  - component: {fileID: 1701682509}
   - component: {fileID: 1701682507}
   - component: {fileID: 1701682508}
   m_Layer: 0
@@ -11611,6 +11789,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 8, y: 6.87}
   m_EdgeRadius: 0
+--- !u!114 &1701682509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1701682504}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 195812d67403b42c3b6f78958cc376b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HoverScale
+  hoverMultiplier: 1.1
+  originalScale: {x: 0, y: 0, z: 0}
 --- !u!1 &1712922800
 GameObject:
   m_ObjectHideFlags: 0
@@ -14036,7 +14228,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2044229476
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14646,10 +14838,10 @@ RectTransform:
   - {fileID: 925349228}
   m_Father: {fileID: 971484022}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 253.15, y: 510.47}
-  m_SizeDelta: {x: 204.059, y: 59.061}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 253.15002, y: -70}
+  m_SizeDelta: {x: -1715.941, y: 59.060974}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2144663455
 MonoBehaviour:

@@ -54,6 +54,10 @@ public class GameStateManager : MonoBehaviour
     public GameObject chatCanvas;
     public GameObject laptopCanvas;
     public GameObject calendarCanvas;
+    public GameObject homelessCanvas;
+    public GameObject meOnlyCanvas;
+    public GameObject supportCanvas;
+    public GameObject stopCanvas;
 
     private void DisableAllCanvas()
     {
@@ -63,6 +67,10 @@ public class GameStateManager : MonoBehaviour
         roomCanvas.SetActive(false);
         workCanvas.SetActive(false);
         calendarCanvas.SetActive(false);
+        homelessCanvas.SetActive(false);
+        meOnlyCanvas.SetActive(false);
+        supportCanvas.SetActive(false);
+        stopCanvas.SetActive(false);
     }
 
     public static GameStateManager Instance { get; private set; }
@@ -115,22 +123,30 @@ public class GameStateManager : MonoBehaviour
 
             case GameState.Ending_Homeless:
             //Time.timeScale = 1f;
+            workCamera.SetActive(true);
             mainCanvas.SetActive(false);
+            
             break;
 
             case GameState.Ending_MeOnly:
            // Time.timeScale = 1f;
            mainCanvas.SetActive(false);
+            workCamera.SetActive(true);
+
             break;
 
             case GameState.Ending_StopWesker:
            // Time.timeScale = 1f;
            mainCanvas.SetActive(false);
+            workCamera.SetActive(true);
+
             break;
 
             case GameState.Ending_SupportWesker:
            // Time.timeScale = 1f;
            mainCanvas.SetActive(false);
+            workCamera.SetActive(true);
+
             break;
 
             case GameState.Calender:

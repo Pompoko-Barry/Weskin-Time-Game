@@ -128,6 +128,20 @@ namespace SimpleTwineDialogue
             numbers[variable] = value;
         }
 
+        /// <summary>A copy of every Twine number ($trust, $pet...). Used by CheckpointManager.</summary>
+        public Dictionary<string, int> GetAllNumbers()
+        {
+            return new Dictionary<string, int>(numbers);
+        }
+
+        /// <summary>Replaces every Twine number with saved values. Used by CheckpointManager.</summary>
+        public void SetAllNumbers(Dictionary<string, int> values)
+        {
+            numbers.Clear();
+            foreach (var pair in values)
+                numbers[pair.Key] = pair.Value;
+        }
+
         void ApplyNumberChanges(TweeParser.Passage passage)
         {
             foreach (var change in ChatScriptReader.GetNumberChanges(passage))

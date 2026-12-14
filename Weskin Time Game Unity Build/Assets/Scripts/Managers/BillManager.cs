@@ -75,6 +75,21 @@ public class BillManager : MonoBehaviour
         return bills.Any(b => !b.paid && b.dueDay <= day);
     }
 
+    /// <summary>Which bills are paid, in list order. Used by CheckpointManager.</summary>
+    public bool[] GetPaidFlags()
+    {
+        return bills.Select(b => b.paid).ToArray();
+    }
+
+    /// <summary>Restores which bills are paid. Used by CheckpointManager.</summary>
+    public void SetPaidFlags(bool[] flags)
+    {
+        for (int i = 0; i < bills.Count && i < flags.Length; i++)
+            bills[i].paid = flags[i];
+
+        UpdateLaptopText();
+    }
+
     // ───────────── paying ─────────────
 
     /// <summary>Hook this to the Pay Bill button on the laptop panel.</summary>

@@ -58,6 +58,20 @@ public class DayManager : MonoBehaviour
             GameStateManager.Instance.ChangeState(GameState.Room);
     }
 
+    /// <summary>
+    /// Jumps straight to a day (used when loading a checkpoint): starts that day fresh
+    /// and sends the player to their room. Does not end the current day first.
+    /// </summary>
+    public void JumpToDay(int day)
+    {
+        CurrentDay = day;
+        UpdateText();
+        OnDayStarted?.Invoke(CurrentDay);
+
+        if (GameStateManager.Instance != null)
+            GameStateManager.Instance.ChangeState(GameState.Room);
+    }
+
     private bool InEnding()
     {
         var gsm = GameStateManager.Instance;
